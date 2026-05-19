@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: competent-dev-ea14a8ff87-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-47cefa-coll-a2f79345b164428cb61ec1352271530a/ # e.g. /infallible-naveen-... competent-dev-ea14a8ff87/
+  scaleTargetRef:
+    name: competent-dev-ea14a8ff87-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: competent-dev-ea14a8ff87-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
